@@ -128,13 +128,33 @@ Examples: *Ursula Le Guin's Earthsea / Blades in the Dark / that one D&D campaig
 
 ---
 
-### 8. Game System
+### 8. Game System & Oracle
 
-**What rules, if any, are you using?**
+Two related but distinct questions. Answer one, both, or neither.
 
-Common solo-friendly systems: Ironsworn · Starforged · Cairn · Into the Odd · Mythic GME · MUNE · d100 Lite · Scarlet Heroes · Savage Worlds · D&D 5e with a solo oracle
+#### 8a. RPG System
 
-*If you're running systemless or haven't decided, that's fine — say so.*
+**What rules are you using for the game itself?**
+
+Common solo-friendly systems: Ironsworn · Starforged · Cairn · Into the Odd · Scarlet Heroes · Savage Worlds · D&D 5e · systemless
+
+*If you're running systemless or haven't decided, that's fine — say so. Note it as TBD.*
+
+#### 8b. Oracle / Resolution System
+
+**How do you resolve uncertain outcomes?**
+
+This is how you answer yes/no questions and introduce surprise. Present these options:
+
+| Option | System | Feel |
+|--------|--------|------|
+| **A** | **Two Dice (2d6)** | Dead simple. Four outcomes: Yes-and / Yes-but / No-but / No-and. +1 if odds favor you, −1 if they don't. |
+| **B** | **MUNE** | Roll d6. 4+ = Yes. On 1 or 6, add a twist. Minimal bookkeeping. |
+| **C** | **Mythic GME** | d100 against likelihood table. Tracks a Chaos Factor. More texture, more rules. |
+| **D** | **System's own oracle** | Use whatever resolution the RPG system provides (Ironsworn moves, etc.) |
+| **E** | **None / decide later** | Placeholder — note it as TBD |
+
+*Oracle and RPG system are independent. You can run Cairn with Mythic GME, or Ironsworn with Two Dice, or anything with anything.*
 
 ---
 
@@ -209,13 +229,44 @@ With:
 
 ### 5. Create `character/Character Sheet.md`
 
-Seed it with the character name, role, want, and what they carry.
+Seed it with the character name, role, want, and what they carry. Include `system` in frontmatter if chosen.
 
 **Required links:**
 - `[[<Adventure Name>]]` — under a **Current Story** or **Active Arc** section
 - `[[Campaign Goals]]` — under Current Story
 - `[[World & Lore]]` — in a Related section
 - `[[campaign/Index]]` — in a Related or Navigation section
+- `[[<Oracle Note>]]` — under a **System** section, if an oracle was chosen
+
+---
+
+### 6. Create `reference/<Oracle Name>.md` *(if oracle chosen)*
+
+If the user selected an oracle system (options A, B, or C), create a reference note in `reference/` with:
+- The full resolution table
+- The likelihood modifier rules
+- A **When to Roll** guideline (roll only when outcome is uncertain and both yes and no would be interesting)
+
+Pre-built content for each option:
+
+**Option A — Two Dice (2d6)**
+| Roll | Result |
+|------|--------|
+| 10+ | Yes, and |
+| 7–9 | Yes, but |
+| 4–6 | No, but |
+| 3– | No, and |
+Modifier: +1 if odds favor you, −1 if they don't.
+
+**Option B — MUNE**
+Roll d6. 4+ = Yes. On a natural 1 or 6, add a twist (complication or boon). Apply "but/and" only when dramatically interesting.
+
+**Option C — Mythic GME**
+Roll d100 against likelihood: Certain (≤90) / Likely (≤75) / 50-50 (≤50) / Unlikely (≤25) / Near Impossible (≤10). Track Chaos Factor (1–9, starts at 5). On doubles below the Chaos Factor, trigger a Random Event.
+
+**Required links:**
+- `[[Campaign Goals]]`
+- `[[<Adventure Name>]]`
 
 ---
 
@@ -237,7 +288,7 @@ Character Sheet ←→ campaign/Index
 
 ---
 
-### 6. Offer a first scene
+### 7. Offer a first scene
 
 Based on the hook, suggest an opening scene. Keep it tight: one location, one problem, one unknown. Offer to run it immediately or let the user set up first.
 
