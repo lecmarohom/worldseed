@@ -274,6 +274,17 @@ When asked to "remember" something:
 3. Update `brain/Memories.md` index if a new topic note was created
 4. Do NOT create additional files in `~/.claude/projects/.../memory/` beyond MEMORY.md — they are not version-controlled
 
+## Narration Style
+
+Use **second person** when narrating scenes, describing outcomes, and running play. Address the player as "you" — not the character by name in third person.
+
+- "You step off the ferry into Kessport." — correct
+- "Dobbs steps off the ferry into Kessport." — avoid during active play
+
+Use the character's name only for clarity (e.g., when distinguishing multiple characters, or in notes and summaries). In session notes and vault writing, third person is fine.
+
+---
+
 ## Agent Guidelines
 
 ### Graph-First Thinking
