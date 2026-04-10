@@ -1,12 +1,18 @@
 ---
-description: "Roll dice using standard notation (e.g. 2d6, 1d20, 4d6). Shows individual die results, total, and oracle interpretation if applicable."
+description: "Roll dice using standard notation (e.g. 2d6, 1d20, 4d6). Infers dice from context if no argument given. Shows individual die results, total, and oracle interpretation if applicable."
 ---
 
-Roll dice from the notation in `$ARGUMENTS`.
+Roll dice. Arguments are optional.
 
 ## Instructions
 
-1. **Parse** the dice notation from `$ARGUMENTS`. Accept formats: `2d6`, `2D6`, `d20`, `D20` (omitted count = 1).
+1. **Determine dice notation:**
+   - If `$ARGUMENTS` contains a valid dice expression (`2d6`, `d20`, etc.) — use it.
+   - If `$ARGUMENTS` is empty or absent — **infer from context**:
+     - Check `character/Character Sheet.md` for the active oracle system
+     - Use the oracle's native die: Two Dice → `2d6`, MUNE → `d6`, Mythic GME → `d100`
+     - If no oracle is active and no context clue exists, default to `2d6`
+   - Accept formats: `2d6`, `2D6`, `d20`, `D20` (omitted count = 1).
 
 2. **Roll** using Bash:
 
