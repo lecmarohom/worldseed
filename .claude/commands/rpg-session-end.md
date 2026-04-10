@@ -1,18 +1,18 @@
-# Wrap Up
+# Session End
 
 Full session review before ending. Review context, ways of working, files modified, consistency, and suggest improvements.
 
 ## Usage
 
 ```
-/om-wrap-up
+/rpg-session-end
 ```
 
 Triggered when the user says "wrap up", "let's wrap", "wrapping up", or similar. Claude should invoke this automatically.
 
 ## Subagent
 
-- **`brag-spotter`** — run at the end to find uncaptured wins and competency gaps from the session
+- **`story-weaver`** — run at the end to find uncaptured story beats and character growth moments from the session
 
 ## Workflow
 
@@ -20,37 +20,37 @@ Triggered when the user says "wrap up", "let's wrap", "wrapping up", or similar.
 
 Scan the conversation for:
 - Notes created or modified (list them all with paths)
-- People notes created or updated
+- NPC notes created or updated
 - Indexes updated
-- Brag doc entries added
+- Character sheet updated
 - Brain notes updated (Patterns, Gotchas, Key Decisions, Memories)
 
 ### 2. Verify Note Quality
 
 For each note created or modified this session:
-- Frontmatter complete? (`date`, `quarter`, `description`, `tags`, type-specific fields)
+- Frontmatter complete? (`date`, `arc`, `description`, `tags`, type-specific fields)
 - At least one wikilink to another note?
-- In the correct folder? (`work/active/` vs `work/archive/` vs `work/incidents/` etc.)
+- In the correct folder? (`campaign/active/` vs `campaign/archive/` vs `campaign/encounters/` etc.)
 - Description accurate and ~150 chars?
 - Status field correct?
 
 ### 3. Check Index Consistency
 
-- `work/Index.md` — are new notes linked? Are completed projects in the right section?
+- `campaign/Index.md` — are new notes linked? Are completed adventures in the right section?
 - `brain/Memories.md` — does Recent Context reflect what happened this session?
-- `org/People & Context.md` — any new people or relationship changes to capture?
-- `perf/Brag Doc.md` — any wins or achievements from this session?
+- `world/World & Lore.md` — any new lore, factions, or locations to capture?
+- `character/Character Sheet.md` — any character state changes from this session?
 - `Home.md` — are embedded Bases still valid?
 
 ### 4. Check for Orphans
 
 - Any new notes not linked from at least one other note?
-- Any new people not added to People & Context?
+- Any new NPCs not added to World & Lore?
 - Any thinking notes that should be promoted or deleted?
 
 ### 5. Archive Check
 
-- Are there notes in `work/active/` that should be moved to `work/archive/YYYY/`?
+- Are there notes in `campaign/active/` that should be moved to `campaign/archive/YYYY/`?
 - Any status fields still `active` that should be `completed`?
 
 ### 6. Ways of Working Review
@@ -84,4 +84,4 @@ Present a concise summary:
 
 - This is a READ + VERIFY pass, not a creation pass. Fix small issues (broken links, missing frontmatter), but flag larger changes for user approval.
 - Be honest about what's missing — the goal is leaving the vault in a better state than you found it.
-- If North Star goals shifted during the session, suggest updating it.
+- If Campaign Goals shifted during the session, suggest updating them.

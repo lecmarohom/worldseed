@@ -1,17 +1,17 @@
-# Obsidian Mind
+# Worldseed
 
-Personal Obsidian vault -- an external brain for work notes, decisions, performance tracking, and Claude context.
+Personal Obsidian vault — an external brain for solo tabletop RPG play: session notes, world-building, character tracking, and Claude context.
 
 ## Skills & Capabilities
 
 This vault has [obsidian-skills](https://github.com/kepano/obsidian-skills) installed in `.claude/skills/`. Follow these skill conventions:
 
-- **obsidian-markdown**: Obsidian-flavored markdown -- wikilinks, embeds, callouts, properties. See `references/` for callout types, embed syntax, and property specs. Always prefer `[[wikilinks]]` over markdown links.
+- **obsidian-markdown**: Obsidian-flavored markdown — wikilinks, embeds, callouts, properties. See `references/` for callout types, embed syntax, and property specs. Always prefer `[[wikilinks]]` over markdown links.
 - **obsidian-cli**: CLI commands for vault operations when Obsidian is running. See CLI section below.
 - **json-canvas**: Create `.canvas` files with nodes, edges, and visual layouts. See `references/EXAMPLES.md`.
 - **obsidian-bases**: Create `.base` files with views, filters, and formulas. Bases core plugin is enabled. See `references/FUNCTIONS_REFERENCE.md`.
 - **defuddle**: Extract clean markdown from web pages via `defuddle parse <url> --md`.
-- **qmd**: Semantic search across the vault via [QMD](https://github.com/tobi/qmd). Use PROACTIVELY before reading files -- `qmd query "..."` for hybrid search, `qmd search "..."` for keyword, `qmd vsearch "..."` for semantic. Falls back to grep/glob if QMD not installed.
+- **qmd**: Semantic search across the vault via [QMD](https://github.com/tobi/qmd). Use PROACTIVELY before reading files — `qmd query "..."` for hybrid search, `qmd search "..."` for keyword, `qmd vsearch "..."` for semantic. Falls back to grep/glob if QMD not installed.
 
 ### Custom Slash Commands
 
@@ -19,51 +19,52 @@ Defined in `.claude/commands/`. See [[Skills]] for full documentation.
 
 | Command | Purpose |
 |---------|---------|
-| `/om-standup` | Morning kickoff -- load context, review yesterday, surface tasks, priorities |
-| `/om-dump` | Freeform capture -- dump anything, gets routed to the right notes |
-| `/om-wrap-up` | Full session review -- verify notes, indexes, links, suggest improvements |
-| `/om-humanize` | Voice-calibrated editing -- make notes sound like you, not AI |
-| `/om-weekly` | Weekly synthesis -- cross-session patterns, North Star alignment, uncaptured wins |
-| `/om-capture-1on1` | Capture 1:1 meeting transcript into structured vault note |
-| `/om-incident-capture` | Capture incident from Slack channels/DMs into structured vault notes |
-| `/om-slack-scan` | Deep scan Slack channels/DMs for evidence |
-| `/om-peer-scan` | Deep scan a peer's GitHub PRs for review prep |
-| `/om-review-brief` | Generate review brief (manager or peer version) |
-| `/om-self-review` | Write self-assessment for review tool -- projects, competencies, principles |
-| `/om-review-peer` | Write peer review -- projects, principles, performance summary |
-| `/om-vault-audit` | Audit indexes, links, orphans, stale context |
-| `/om-vault-upgrade` | Import content from an existing vault into this obsidian-mind instance |
-| `/om-prep-1on1` | Prep for an upcoming 1:1 -- load person context, open items, suggested agenda |
-| `/om-meeting` | Prep for any meeting by topic -- subject-forward briefing with open items and considerations |
-| `/om-intake` | Process meeting notes inbox -- classify and route to the right vault notes |
-| `/om-project-archive` | Move completed project from active/ to archive/, update indexes |
+| `/rpg-session-start` | Session kickoff — load context, review last session, surface quests and priorities |
+| `/rpg-dump` | Freeform capture — dump anything, gets routed to the right notes |
+| `/rpg-session-end` | Full session review — verify notes, indexes, links, suggest improvements |
+| `/rpg-narrate` | Voice-calibrated editing — make notes sound like you, not AI |
+| `/rpg-arc-review` | Arc synthesis — cross-session patterns, Campaign Goals alignment, uncaptured story beats |
+| `/rpg-session-log` | Capture a raw session transcript into a structured vault note |
+| `/rpg-encounter-capture` | Capture an encounter or scene into structured vault notes |
+| `/rpg-oracle-consult` | Consult an oracle (Mythic GME, MUNE, etc.) and log the result |
+| `/rpg-npc-profile` | Deep profile of an NPC — history, relationships, motivations |
+| `/rpg-campaign-brief` | Generate a campaign summary brief for an arc or full campaign |
+| `/rpg-character-growth` | Write a character growth review — abilities, milestones, arc reflections |
+| `/rpg-npc-assess` | Assess your relationship and history with a specific NPC |
+| `/rpg-vault-audit` | Audit indexes, links, orphans, stale context |
+| `/rpg-vault-upgrade` | Import content from an existing vault into this worldseed instance |
+| `/rpg-prep-scene` | Prep for an upcoming scene — load NPC context, open threads, considerations |
+| `/rpg-prep-session` | Prep for a game session by topic — subject-forward briefing with open threads |
+| `/rpg-intake` | Process session notes inbox — classify and route to the right vault notes |
+| `/rpg-adventure-archive` | Move completed adventure from active/ to archive/, update indexes |
 
 ## Vault Structure
 
 | Folder | Purpose | Key Files |
 |--------|---------|-----------|
-| `Home.md` | **Vault entry point** -- embedded Base views, quick links | Open this first |
-| `vault-manifest.json` | **Template metadata** -- version, infrastructure vs user content boundaries, frontmatter schemas, version fingerprints | Used by `/om-vault-upgrade` for migration |
-| `CHANGELOG.md` | **Version history** -- tracks template releases (v1--v3.3) with what changed | Reference for upgrade paths |
-| `bases/` | **All Bases centralized** -- dynamic views for navigation | `Work Dashboard`, `Incidents`, `People Directory`, `1-1 History`, `Review Evidence`, `Competency Map`, `Templates` |
-| `work/` | Work notes index | `Index.md` (detailed MOC) |
-| `work/active/` | **Current projects only** (1-3 files) | Move here when starting, move to archive when done |
-| `work/archive/YYYY/` | Completed work organized by year | Grows over time |
-| `work/incidents/` | Incident docs (main note + RCA + deep dive + drafts) | Per-incident grouping |
-| `work/1-1/` | 1:1 meeting notes (accumulate weekly) | Named `<Person> YYYY-MM-DD.md` |
-| `work/meetings/` | **Meeting notes inbox** -- staging area for raw exports, processed by `/om-intake` | Drop files, run `/om-intake` |
-| `perf/` | Performance framework, brag doc | `Brag Doc.md` (index) |
-| `perf/brag/` | Quarterly brag notes | One per quarter, e.g. `Q1 2025.md` |
-| `perf/competencies/` | Atomic competency notes (link targets) | One note per competency |
-| `perf/evidence/` | PR deep scans, data extracts for reviews | Named `<Person> PRs - <Period>.md` |
-| `perf/<cycle>/` | Review cycle briefs + artifacts | Review briefs (private, manager, peer) |
-| `brain/` | Claude's operational knowledge | `Memories.md`, `Key Decisions.md`, `Patterns.md`, `Gotchas.md`, `Skills.md`, `North Star.md` |
-| `org/` | Organizational knowledge index | `People & Context.md` (MOC) |
-| `org/people/` | Atomic person notes | One note per person |
-| `org/teams/` | Team notes as graph nodes | One note per team |
-| `reference/` | Codebase knowledge, architecture maps | Flow docs, architecture docs |
+| `Home.md` | **Vault entry point** — embedded Base views, quick links | Open this first |
+| `vault-manifest.json` | **Template metadata** — version, infrastructure vs user content boundaries, frontmatter schemas, version fingerprints | Used by `/rpg-vault-upgrade` for migration |
+| `CHANGELOG.md` | **Version history** — tracks template releases with what changed | Reference for upgrade paths |
+| `bases/` | **All Bases centralized** — dynamic views for navigation | `Campaign Dashboard`, `Encounters`, `NPC Directory`, `Session History`, `Character Milestones`, `Ability Map`, `Templates` |
+| `campaign/` | Campaign notes index | `Index.md` (detailed MOC) |
+| `campaign/active/` | **Current adventures only** (1-3 files) | Move here when starting, move to archive when done |
+| `campaign/archive/YYYY/` | Completed adventures organized by year | Grows over time |
+| `campaign/encounters/` | Encounter and scene docs | Per-encounter grouping |
+| `campaign/sessions/` | Session notes (accumulate per session) | Named `Session YYYY-MM-DD.md` |
+| `campaign/inbox/` | **Session notes inbox** — staging area for raw exports, processed by `/rpg-intake` | Drop files, run `/rpg-intake` |
+| `character/` | Character sheet, progression, journal | `Character Sheet.md` (index) |
+| `character/journal/` | Narrative arc journal entries | One per arc, e.g. `Arc 1 - The Iron Road.md` |
+| `character/abilities/` | Atomic ability, move, and skill notes | One note per ability |
+| `character/achievements/` | Milestone and achievement notes | Named `<Milestone>.md` |
+| `character/<arc>/` | Arc briefs and reflection docs | Per-arc review briefs |
+| `brain/` | Claude's operational knowledge | `Memories.md`, `Key Decisions.md`, `Patterns.md`, `Gotchas.md`, `Skills.md`, `Campaign Goals.md` |
+| `world/` | World knowledge index | `World & Lore.md` (MOC) |
+| `world/npcs/` | Atomic NPC notes | One note per NPC |
+| `world/factions/` | Faction notes as graph nodes | One note per faction |
+| `world/locations/` | Location notes | One note per location |
+| `reference/` | Game system rules, oracle tables, SRDs | System reference documents |
 | `thinking/` | Scratchpad for drafts and reasoning | Named `YYYY-MM-DD-topic.md` |
-| `templates/` | Obsidian templates | `Work Note.md`, `Decision Record.md`, etc. |
+| `templates/` | Obsidian templates | `Session Note.md`, `Encounter Note.md`, etc. |
 | `.claude/commands/` | 18 slash commands | See command table above |
 | `.claude/agents/` | 9 subagents | See subagents table below |
 | `.claude/scripts/` | Hook scripts | `session-start.sh`, `classify-message.py`, `validate-write.py`, `pre-compact.sh` |
@@ -92,82 +93,84 @@ obsidian orphans                                   # Unlinked notes
 
 ### Starting a Substantial Session
 
-The `SessionStart` hook automatically injects rich context: vault file listing, North Star goals, active work, recent git changes, open tasks, and triggers a QMD re-index. Most context is already loaded -- you don't need to manually read files.
+The `SessionStart` hook automatically injects rich context: vault file listing, Campaign Goals, active adventures, recent git changes, open quests, and triggers a QMD re-index. Most context is already loaded — you don't need to manually read files.
 
-**Shortcut**: Run `/om-standup` for a structured morning kickoff that reads everything and presents a summary with suggested priorities.
+**Shortcut**: Run `/rpg-session-start` for a structured session kickoff that reads everything and presents a summary with suggested scene priorities.
 
 If doing it manually:
 
-1. Read `Home.md` -- vault entry point with embedded dashboards
-2. Read `brain/North Star.md` -- ground suggestions in current goals
-3. Check `work/Index.md` -- see active projects and recent notes
-4. Scan `brain/Memories.md` -- index of memory topics, then read relevant topic notes
-5. `obsidian tasks daily todo` -- see pending items
+1. Read `Home.md` — vault entry point with embedded dashboards
+2. Read `brain/Campaign Goals.md` — ground suggestions in current story arcs
+3. Check `campaign/Index.md` — see active adventures and recent session notes
+4. Scan `brain/Memories.md` — index of memory topics, then read relevant topic notes
+5. `obsidian tasks daily todo` — see pending items
 
 ### Ending a Substantial Session
 
-**When the user says "wrap up", "let's wrap", "wrapping up", or similar -- invoke `/om-wrap-up` automatically.** This runs a full review of the session.
+**When the user says "wrap up", "let's wrap", "wrapping up", or similar — invoke `/rpg-session-end` automatically.** This runs a full review of the session.
 
-If `/om-wrap-up` is not invoked, at minimum do these before wrapping up:
+If `/rpg-session-end` is not invoked, at minimum do these before wrapping up:
 
-1. **Archive completed projects**: `git mv` from `work/active/` to `work/archive/YYYY/`, update `status: completed` (or use `/om-project-archive`)
-2. Update `work/Index.md` if new notes or decisions were created
+1. **Archive completed adventures**: `git mv` from `campaign/active/` to `campaign/archive/YYYY/`, update `status: completed` (or use `/rpg-adventure-archive`)
+2. Update `campaign/Index.md` if new notes or decisions were created
 3. Update the relevant brain topic note (`brain/Key Decisions.md`, `brain/Patterns.md`, `brain/Gotchas.md`) with key learnings
-4. Update `org/People & Context.md` if org knowledge changed
-5. Update `perf/Brag Doc.md` if wins or impact were achieved
-6. Offer to update `brain/North Star.md` if goals shifted or new focus emerged
+4. Update `world/World & Lore.md` if world knowledge changed
+5. Update `character/Character Sheet.md` if character state changed
+6. Offer to update `brain/Campaign Goals.md` if story direction shifted or new arc emerged
 7. Verify all new notes link to at least one existing note (orphans are bugs)
-8. If work demonstrates competencies, add competency links to the work note's `## Related`
-9. Run `/om-vault-audit` if the session created many notes
+8. If events demonstrated an ability or growth moment, add ability links to the session note's `## Related`
+9. Run `/rpg-vault-audit` if the session created many notes
 
 Skip steps that don't apply. The goal is transferring durable knowledge from conversation to vault state.
 
 ### Thinking Workflow
 
-Use `thinking/` for drafts, reasoning, and analysis before writing final notes. **Thinking notes are scratchpads, not storage.** They exist to help you reason -- once the reasoning produces durable knowledge, promote it to proper notes and delete the scratchpad.
+Use `thinking/` for drafts, reasoning, and analysis before writing final notes. **Thinking notes are scratchpads, not storage.** They exist to help you reason — once the reasoning produces durable knowledge, promote it to proper notes and delete the scratchpad.
 
 1. Create a thinking note: `thinking/YYYY-MM-DD-descriptive-name.md`
 2. Use the Thinking Note template
 3. Reason through the problem, analyze options, draft content
-4. Promote findings to atomic notes in the correct folder (not one monolith -- one note per distinct concept)
-5. Delete the thinking note -- it served its purpose
+4. Promote findings to atomic notes in the correct folder (not one monolith — one note per distinct concept)
+5. Delete the thinking note — it served its purpose
 6. If the thinking process itself is worth preserving (unusual), keep it but link to the promoted notes
 
 ### Creating Notes
 
-1. **Always use YAML frontmatter** with at minimum `date`, `description` (~150 chars), `tags`, and type-specific fields. Work notes and incidents also need `quarter` (e.g., `Q1-2026`). Incidents need `ticket`, `severity`, `role`.
+1. **Always use YAML frontmatter** with at minimum `date`, `description` (~150 chars), `tags`, and type-specific fields. Session notes and encounters also need `arc` (e.g., `arc-1`). Encounters need `location`, `danger`, `outcome`.
 2. **Use templates** from `templates/`. Fill `{{placeholders}}` with real values.
 3. **Place files correctly**:
-   - **Active** work notes, decisions, peer review prep -- `work/active/`
-   - **Completed** work notes -- `work/archive/YYYY/` (by year)
-   - Incident docs -- `work/incidents/`
-   - 1:1 meeting notes -- `work/1-1/`
-   - Performance content -- `perf/` (cycle subfolder for review briefs)
-   - PR evidence -- `perf/evidence/`
-   - Competency definitions -- `perf/competencies/`
-   - People -- `org/people/`
-   - Teams -- `org/teams/`
-   - Claude operational context -- `brain/`
-   - Codebase knowledge -- `reference/`
-   - Drafts -- `thinking/`
-   - Vault root: `Home.md`, `CLAUDE.md`, `AGENTS.md`, `GEMINI.md`, `vault-manifest.json`, `CHANGELOG.md`, `CONTRIBUTING.md`, `README.md`, `LICENSE`, `.gitignore`. No user notes at root.
+   - **Active** adventures, quest notes, decisions — `campaign/active/`
+   - **Completed** adventure notes — `campaign/archive/YYYY/` (by year)
+   - Encounter/scene docs — `campaign/encounters/`
+   - Session notes — `campaign/sessions/`
+   - Character growth content — `character/` (arc subfolder for arc briefs)
+   - Milestone achievements — `character/achievements/`
+   - Ability definitions — `character/abilities/`
+   - NPCs — `world/npcs/`
+   - Factions — `world/factions/`
+   - Locations — `world/locations/`
+   - Claude operational context — `brain/`
+   - Game system rules and oracle tables — `reference/`
+   - Drafts — `thinking/`
+   - Vault root: `Home.md`, `CLAUDE.md`, `AGENTS.md`, `vault-manifest.json`, `CHANGELOG.md`. No user notes at root.
 4. **Name files descriptively.** Use the note title as filename.
 
 ### Note Types
 
 | Type | Location | Naming | Key Sections |
 |------|----------|--------|--------------|
-| Work note | `work/active/` (then `archive/YYYY/` when done) | Descriptive title | Context, What/Why, Links, Related |
-| Incident | `work/incidents/` | Ticket number or descriptive title | Context, Root Cause, Timeline, Impact, Analysis, Related |
-| 1:1 note | `work/1-1/` | `<Person> YYYY-MM-DD.md` | Key Takeaways, Action Items, Quotes, What to Watch, Related |
-| PR analysis | `perf/evidence/` | `<Person> PRs - <Period>.md` | PR Count, Projects, Quality, Growth, Full Table |
-| Review brief | `perf/<cycle>/` | `<Cycle> Review Brief.md` | Arc, Impact, Competencies, Documentation Trail |
-| Person note | `org/people/` | Full name | Role & Team, Relationship, Key Moments, Notes |
-| Team note | `org/teams/` | Team name | Members, Scope, Interactions |
-| Competency | `perf/competencies/` | Competency name | Definition, level criteria, Evidence (via backlinks) |
+| Adventure note | `campaign/active/` (then `archive/YYYY/` when done) | Descriptive title | Context, What/Why, Open Threads, Related |
+| Encounter/Scene | `campaign/encounters/` | Descriptive scene title | Setup, Events, Outcome, NPCs Involved, Lore, Related |
+| Session note | `campaign/sessions/` | `Session YYYY-MM-DD.md` | Key Moments, Decisions Made, Oracle Results, Open Threads, Related |
+| NPC note | `world/npcs/` | NPC name | Role & Faction, Relationship, Key Moments, Notes |
+| Location note | `world/locations/` | Location name | Description, Factions Present, Events, Notes |
+| Faction note | `world/factions/` | Faction name | Members, Goals, Interactions |
+| Ability note | `character/abilities/` | Ability/move/spell name | Definition, Triggers, Usage log |
+| Arc journal | `character/journal/` | Arc name | Arc summary, growth, themes |
+| Arc brief | `character/<arc>/` | `<Arc> Brief.md` | Narrative arc, key moments, abilities demonstrated |
 | Brain note | `brain/` | Topic name | Topic-specific content |
 
-### Linking -- This Is Critical
+### Linking — This Is Critical
 
 **Graph-first, not folder-first.** Folders help browse in the sidebar. Links help discover through connections. Both matter, but links are the primary organizational tool.
 
@@ -176,88 +179,88 @@ Use `thinking/` for drafts, reasoning, and analysis before writing final notes. 
 **Atomicity rule**: Before writing or appending to any note, ask: "Does this cover multiple distinct concepts that could be separate nodes?" If a note has or would have 3+ independent sections that don't need each other to make sense, split into atomic notes that link to each other.
 
 Note types have graph roles:
-- **Evidence nodes** (work notes, 1:1s, PR analyses): add outbound links to concepts they demonstrate
-- **Concept nodes** (competencies, patterns): stay definitional -- evidence arrives via backlinks
-- **Index nodes** (Index, Brag Doc, Memories, People & Context): actively curate links -- they're navigational
-- **Person nodes** (org/people/): link to projects, teams, evidence. Receive backlinks from work notes.
+- **Evidence nodes** (session notes, encounter docs): add outbound links to NPCs, locations, and abilities demonstrated
+- **Concept nodes** (abilities, factions, locations): stay definitional — evidence arrives via backlinks
+- **Index nodes** (Index, Character Sheet, Memories, World & Lore): actively curate links — they're navigational
+- **NPC nodes** (world/npcs/): link to factions, locations, encounters. Receive backlinks from session notes.
 
 Link syntax:
-- `[[Note Title]]` -- standard wikilink
-- `[[Note Title|display text]]` -- aliased link
-- `[[Note Title#Heading]]` -- deep link to section
-- `![[Note Title]]` -- embed content inline
-- `[[Note Title#^block-id]]` -- link to specific block
+- `[[Note Title]]` — standard wikilink
+- `[[Note Title|display text]]` — aliased link
+- `[[Note Title#Heading]]` — deep link to section
+- `![[Note Title]]` — embed content inline
+- `[[Note Title#^block-id]]` — link to specific block
 
 #### When to Link
 
-- **Work note <-> Decision**: bidirectional links
-- **Work note -> Competency**: in `## Related`, link to competencies demonstrated
-- **Work note -> Team**: in `## Related`, link to team(s) involved
-- **Work note -> Person**: link people involved (especially in 1:1 notes)
-- **Person -> PR analysis**: link to their evidence file if one exists
-- **Brag Doc -> Work note**: every entry links to evidence
+- **Session note <-> Encounter**: bidirectional links
+- **Session note -> Ability**: in `## Related`, link to abilities used this session
+- **Session note -> Location**: in `## Related`, link to locations visited
+- **Session note -> NPC**: link every NPC who appeared
+- **NPC -> Faction**: link to their faction note
+- **Character Sheet -> Arc journal**: every arc links to evidence
 - **Memories -> Source**: every memory links to where it was learned
-- **Index -> Everything**: `work/Index.md` links to all work notes
-- **North Star -> Projects**: active focus areas link to project work notes
+- **Index -> Everything**: `campaign/Index.md` links to all campaign notes
+- **Campaign Goals -> Adventures**: active arcs link to relevant campaign notes
 
 ### Maintaining Indexes
 
 Update these when creating or archiving notes:
 
-- **`work/Index.md`** -- add to Active Projects or Recent Notes, move completed to Archive
-- **`brain/Memories.md`** -- index of memory topics. Add new memories to the relevant topic note, not here.
-- **`brain/Skills.md`** -- register vault-specific workflows and slash commands
-- **`org/People & Context.md`** -- update when people, teams, or org structure changes
-- **`perf/Brag Doc.md`** -- log wins with links to evidence, add new quarters as needed
+- **`campaign/Index.md`** — add to Active Adventures or Recent Sessions, move completed to Archive
+- **`brain/Memories.md`** — index of memory topics. Add new memories to the relevant topic note, not here.
+- **`brain/Skills.md`** — register vault-specific workflows and slash commands
+- **`world/World & Lore.md`** — update when lore, factions, or world state changes
+- **`character/Character Sheet.md`** — update after every session with stat and ability changes
 
 ### Decision Records
 
-1. Create in `work/` using the Decision Record template
-2. Link from the work note(s) that led to the decision
-3. Add to the Decisions Log table in `work/Index.md`
+1. Create in `campaign/` using the Decision Record template
+2. Link from the session note(s) that led to the decision
+3. Add to the Decisions Log table in `campaign/Index.md`
 4. If significant, note in `brain/Key Decisions.md`
 
-### Wins & Achievements
+### Milestones & Story Moments
 
-When significant work is completed, add to `perf/Brag Doc.md` with links to the work note(s). Categorize under Impact, Technical Growth, Collaboration, or Feedback.
+When significant events occur, add to `character/Character Sheet.md` with links to the session note(s). Categorize under Story Impact, Character Growth, Relationships, or Lore Discoveries.
 
-## North Star
+## Campaign Goals
 
-`brain/North Star.md` is a living document of goals and focus areas.
+`brain/Campaign Goals.md` is a living document of story goals and narrative focus areas.
 
 - **Read it** at the start of substantial sessions
-- **Reference it** when suggesting priorities or trade-offs
-- **Update it** when the user signals a shift in goals
+- **Reference it** when suggesting scene priorities or story directions
+- **Update it** when the user signals a shift in story direction
 - Both the user and Claude write to it
 
 ## Tags Convention
 
 Use tags in frontmatter (not inline):
 
-- **Type**: `work-note`, `decision`, `perf`, `thinking`, `north-star`, `competency`, `person`, `team`, `brain`
+- **Type**: `session-note`, `encounter`, `quest`, `npc`, `location`, `faction`, `lore`, `character-note`, `ability`, `thinking`, `campaign-goals`
 - **Index**: `index`, `moc`
-- **Status** (frontmatter field): `active`, `completed`, `archived`, `proposed`, `accepted`, `deprecated`
-- **Team** (frontmatter field on people + work notes): your team names, e.g. `Backend`, `Platform`, `Mobile`
-- **Cycle** (frontmatter field on review-related notes): `h2-2024`, `h1-2025`, etc.
-- **Person** (frontmatter field on evidence notes): full name of the person
-- **Project**: as needed, e.g. `project/auth-refactor`
+- **Status** (frontmatter field): `active`, `completed`, `archived`, `ongoing`, `proposed`
+- **Faction** (frontmatter field): faction names, e.g. `Iron Brotherhood`, `Thornwood Court`
+- **Arc** (frontmatter field on session/encounter notes): `arc-1`, `arc-2`, etc.
+- **NPC** (frontmatter field on encounter notes): full NPC name(s) featured
+- **System**: game system, e.g. `ironsworn`, `mythic`, `cairn`, `d&d5e`
 
 ## Properties for Querying
 
 Beyond tags, use these frontmatter properties to enable search and Bases views:
 
-- `cycle: h2-2024` -- find all review material for a cycle
-- `person: "Jane Smith"` -- find all evidence related to a person
-- `team: Backend` -- find all notes related to a team
-- `status: active` -- find active projects
-- `quarter: Q1-2026` -- find all work for a quarter (used by Work Dashboard Base)
-- `ticket: TICKET-123` -- find incident by ticket number
-- `severity: high` -- incident severity
-- `role: incident-lead` -- your role in an incident
+- `arc: arc-1` — find all material for a story arc
+- `npc: "The Pale Warden"` — find all notes featuring an NPC
+- `faction: "Iron Brotherhood"` — find all notes related to a faction
+- `status: active` — find active adventures
+- `location: "The Thornwood"` — find all notes set in a location
+- `danger: high` — encounter danger level
+- `outcome: victory` — encounter resolution
+- `system: ironsworn` — notes tied to a specific game system
 
 ## Memory System
 
-**All project memories live in the vault.** The `~/.claude/` MEMORY.md is an auto-loaded index that points to vault locations. The `~/.claude/` MEMORY.md is the only file that should exist there -- it is an auto-loaded index. Never create additional memory files in that directory.
+**All project memories live in the vault.** The `~/.claude/` MEMORY.md is an auto-loaded index that points to vault locations. The `~/.claude/` MEMORY.md is the only file that should exist there — it is an auto-loaded index. Never create additional memory files in that directory.
 
 | System | Location | Purpose |
 |--------|----------|---------|
@@ -268,7 +271,7 @@ When asked to "remember" something:
 1. Find or create the appropriate `brain/` topic note (Gotchas, Patterns, Key Decisions, etc.)
 2. Add the knowledge there with a wikilink to context
 3. Update `brain/Memories.md` index if a new topic note was created
-4. Do NOT create additional files in `~/.claude/projects/.../memory/` beyond MEMORY.md -- they are not version-controlled
+4. Do NOT create additional files in `~/.claude/projects/.../memory/` beyond MEMORY.md — they are not version-controlled
 
 ## Agent Guidelines
 
@@ -282,24 +285,25 @@ When asked to "remember" something:
 
 ### Where to Put Things
 
-- **Writing about a person?** -- `org/people/`
-- **Writing about a team?** -- `org/teams/`
-- **Writing about how the codebase works?** -- `brain/` (Patterns, Gotchas, Key Decisions)
-- **Writing about what Claude should remember?** -- `brain/Memories.md` topic notes
-- **Capturing a 1:1 meeting?** -- `work/1-1/`
-- **Deep scanning PRs for review?** -- `perf/evidence/`
-- **Creating review briefs?** -- `perf/<cycle>/`
-- **Tracking active project work?** -- `work/active/`
-- **Capturing an incident?** -- `work/incidents/` (use `/om-incident-capture`)
-- **Dumping unstructured info?** -- use `/om-dump` to auto-classify and route everything
+- **Writing about an NPC?** — `world/npcs/`
+- **Writing about a faction?** — `world/factions/`
+- **Writing about a location?** — `world/locations/`
+- **Writing about how the game world works?** — `brain/` (Patterns, Gotchas, Key Decisions)
+- **Writing about what Claude should remember?** — `brain/Memories.md` topic notes
+- **Capturing a game session?** — `campaign/sessions/`
+- **Deep profiling an NPC?** — `world/npcs/`
+- **Creating arc briefs?** — `character/<arc>/`
+- **Tracking active adventure work?** — `campaign/active/`
+- **Capturing an encounter or scene?** — `campaign/encounters/` (use `/rpg-encounter-capture`)
+- **Dumping unstructured info?** — use `/rpg-dump` to auto-classify and route everything
 
 ### Don't Mix Contexts
 
-When capturing data from Slack, DMs, or meetings:
-- **Project evidence** (PRs, technical decisions, delivery) -- goes to the relevant `work/` note
-- **Review prep** (peer selection, manager strategy, brag framing) -- goes to review-related notes in `perf/` or `work/`
-- **People dynamics** (feedback, relationships, career) -- goes to `org/people/` notes
-- **Personal conversations** -- only capture if review-relevant; otherwise skip
+When capturing data from sessions, transcripts, or raw notes:
+- **Story evidence** (encounters, decisions, discoveries) — goes to the relevant `campaign/` note
+- **Character development** (ability use, growth, arc reflections) — goes to `character/` notes
+- **World lore** (NPC details, faction dynamics, location descriptions) — goes to `world/` notes
+- **Oracle results** — only capture if they influenced the story; link to the encounter note
 
 ## Subagents
 
@@ -307,15 +311,15 @@ Specialized agents in `.claude/agents/` for heavy operations. They run in isolat
 
 | Agent | Purpose | Invoked by |
 |-------|---------|------------|
-| `brag-spotter` | Finds uncaptured wins and competency gaps | `/om-wrap-up`, `/om-weekly` |
-| `context-loader` | Loads all vault context about a person, project, or concept | Direct |
-| `cross-linker` | Finds missing wikilinks, orphans, broken backlinks | `/om-vault-audit` |
-| `people-profiler` | Bulk creates/updates person notes from Slack profiles | `/om-incident-capture` |
-| `review-prep` | Aggregates all performance evidence for a review period | `/om-review-brief` |
-| `slack-archaeologist` | Full Slack reconstruction -- every message, thread, profile | `/om-incident-capture` |
-| `vault-librarian` | Deep vault maintenance -- orphans, broken links, stale notes | `/om-vault-audit` |
-| `review-fact-checker` | Verifies every claim in a review draft against vault sources | `/om-self-review`, `/om-review-peer` |
-| `vault-migrator` | Classifies, transforms, and migrates content from a source vault | `/om-vault-upgrade` |
+| `story-weaver` | Finds uncaptured story beats and character growth moments | `/rpg-session-end`, `/rpg-arc-review` |
+| `lore-loader` | Loads all vault context about an NPC, location, faction, or concept | Direct |
+| `cross-linker` | Finds missing wikilinks, orphans, broken backlinks | `/rpg-vault-audit` |
+| `npc-profiler` | Bulk creates/updates NPC notes from session transcripts | `/rpg-encounter-capture` |
+| `campaign-chronicler` | Aggregates all story evidence for an arc or campaign period | `/rpg-campaign-brief` |
+| `session-archaeologist` | Full session reconstruction — every beat, decision, oracle result | `/rpg-encounter-capture` |
+| `vault-librarian` | Deep vault maintenance — orphans, broken links, stale notes | `/rpg-vault-audit` |
+| `lore-consistency-checker` | Verifies every lore claim in a narrative draft against vault sources | `/rpg-character-growth`, `/rpg-npc-assess` |
+| `vault-migrator` | Classifies, transforms, and migrates content from a source vault | `/rpg-vault-upgrade` |
 
 ## Hooks
 
@@ -323,18 +327,18 @@ Five lifecycle hooks in `.claude/settings.json`:
 
 | Hook | When | What |
 |------|------|------|
-| SessionStart | On startup/resume | QMD re-index, inject North Star, active work, recent changes, tasks, file listing |
-| UserPromptSubmit | Every message | Classifies content (decision, incident, win, 1:1, architecture, person, project update) and injects routing hints |
+| SessionStart | On startup/resume | QMD re-index, inject Campaign Goals, active adventures, recent changes, tasks, file listing |
+| UserPromptSubmit | Every message | Classifies content (encounter, lore discovery, milestone, NPC moment, oracle result, world-building, quest update) and injects routing hints |
 | PostToolUse | After writing `.md` | Validates frontmatter, checks for wikilinks |
 | PreCompact | Before context compaction | Backs up session transcript to `thinking/session-logs/` |
-| Stop | End of every session | Lightweight checklist reminder: archive, update indexes, check orphans. For thorough review, use `/om-wrap-up` instead. |
+| Stop | End of every session | Lightweight checklist reminder: archive, update indexes, check orphans. For thorough review, use `/rpg-session-end` instead. |
 
 ## Rules
 
 - Never modify `.obsidian/` config files unless explicitly asked.
 - Preserve existing frontmatter when editing notes.
-- Git sync is handled by the user's preferred method (obsidian-git, manual commits, etc.) -- don't configure git hooks or auto-commit.
-- When asked to "remember" something, write to the relevant `brain/` topic note with a link to context. Never create memory files in `~/.claude/` -- they are not git-tracked.
+- Git sync is handled by the user's preferred method (obsidian-git, manual commits, etc.) — don't configure git hooks or auto-commit.
+- When asked to "remember" something, write to the relevant `brain/` topic note with a link to context. Never create memory files in `~/.claude/` — they are not git-tracked.
 - Prefer Obsidian CLI over filesystem when Obsidian is running.
 - **Always invoke Obsidian skills via the Skill tool** before doing vault work. Load `obsidian-markdown` when creating/editing `.md` files. Load `obsidian-cli` when running vault commands. Load `obsidian-bases` or `json-canvas` when working with those file types.
 - Always check for and suggest connections between notes.
