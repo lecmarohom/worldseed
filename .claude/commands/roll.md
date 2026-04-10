@@ -14,23 +14,13 @@ Roll dice. Arguments are optional.
      - If no oracle is active and no context clue exists, default to `2d6`
    - Accept formats: `2d6`, `2D6`, `d20`, `D20` (omitted count = 1).
 
-2. **Roll** using Bash:
+2. **Roll** using the dedicated script:
 
 ```bash
-python3 -c "
-import random, re, sys
-args = '$ARGUMENTS'.strip()
-match = re.match(r'(\d*)d(\d+)', args, re.IGNORECASE)
-if not match:
-    print('Usage: /roll XdY  (e.g. /roll 2d6, /roll d20)')
-    sys.exit(1)
-n = int(match.group(1)) if match.group(1) else 1
-sides = int(match.group(2))
-rolls = [random.randint(1, sides) for _ in range(n)]
-total = sum(rolls)
-print(f'{n}d{sides}: [{\", \".join(str(r) for r in rolls)}] = {total}')
-"
+.claude/scripts/roll.sh $NOTATION
 ```
+
+Where `$NOTATION` is the resolved dice expression from step 1.
 
 3. **Display** the result clearly:
    - Show notation, individual die values, and total
