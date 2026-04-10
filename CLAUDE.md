@@ -19,7 +19,8 @@ Defined in `.claude/commands/`. See [[Skills]] for full documentation.
 
 | Command | Purpose |
 |---------|---------|
-| `/rpg-session-start` | Session kickoff — load context, review last session, surface quests and priorities |
+| `/rpg-world-create` | **First-time setup** — world creation prompts, seeds Campaign Goals, starting adventure, World & Lore |
+| `/rpg-session-start` | Session kickoff — load context, review last session, surface quests and priorities (routes to `/rpg-world-create` if no campaign exists) |
 | `/rpg-dump` | Freeform capture — dump anything, gets routed to the right notes |
 | `/rpg-session-end` | Full session review — verify notes, indexes, links, suggest improvements |
 | `/rpg-narrate` | Voice-calibrated editing — make notes sound like you, not AI |

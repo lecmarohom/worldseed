@@ -1,6 +1,13 @@
+---
+date: 2026-04-10
+description: "How Worldseed works — session lifecycle, vault structure, commands, agents, and the graph model"
+tags:
+  - index
+---
+
 # Session Flow
 
-How Worldseed works — the session lifecycle, vault structure, commands, agents, and the graph model.
+How Worldseed works — the session lifecycle, vault structure, commands, agents, and the graph model. See also [[CLAUDE]] for full rules and [[Home]] for the vault entry point.
 
 ---
 
@@ -14,12 +21,16 @@ Your agent starts every session already knowing your world. A `SessionStart` hoo
 
 ### Starting
 
-Run `/rpg-session-start`. You get:
+**First time?** Run `/rpg-world-create`. It walks you through 8 prompts — world, tone, the wound, your character, the hook, texture, inspirations, system — and seeds the vault with `Campaign Goals`, a starting adventure, `World & Lore`, and your `Character Sheet`. Takes 5–15 minutes. At the end it offers a first scene.
+
+**Returning?** Run `/rpg-session-start`. You get:
 
 - What happened last session
 - Active quests and their status
 - Open threads still unresolved
 - Suggested scene to prioritize
+
+`/rpg-session-start` also detects an empty vault and routes to `/rpg-world-create` automatically.
 
 ### During Play
 

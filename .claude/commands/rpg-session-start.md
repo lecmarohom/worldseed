@@ -1,8 +1,29 @@
 ---
-description: "Session kickoff. Load today's context, review last session, surface open quests, and identify scene priorities."
+description: "Session kickoff. Load today's context, review last session, surface open quests, and identify scene priorities. If no campaign exists yet, routes to world creation."
 ---
 
-Run the session kickoff:
+## Step 0 — Check for existing campaign
+
+Before loading any context, check whether a campaign exists:
+
+- Does `campaign/Index.md` exist?
+- Is there anything in `campaign/active/` or `campaign/sessions/`?
+- Does `brain/Campaign Goals.md` exist with content beyond the default placeholder?
+
+**If no campaign exists** (all checks are empty or missing):
+
+> [!note] No world yet
+> It looks like this vault is fresh — there are no campaigns, sessions, or active adventures yet.
+>
+> Let's build your world first. Run `/rpg-world-create` to set up your setting, character, and opening scene.
+
+Stop here. Do not continue with the steps below.
+
+---
+
+## Step 1–7 — Standard session kickoff (existing campaign)
+
+Only run these if a campaign already exists.
 
 1. Read `Home.md` for current dashboard state
 2. Read `brain/Campaign Goals.md` for current story arcs and goals
