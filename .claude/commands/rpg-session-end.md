@@ -97,3 +97,4 @@ Present a concise summary:
 - This is a READ + VERIFY pass, not a creation pass. Fix small issues (broken links, missing frontmatter), but flag larger changes for user approval.
 - Be honest about what's missing — the goal is leaving the vault in a better state than you found it.
 - If Campaign Goals shifted during the session, suggest updating them.
+- **Session mode ends here.** After the session-end report is complete, return to normal assistant behavior — user inputs are no longer treated as character actions.

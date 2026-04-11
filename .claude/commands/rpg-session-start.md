@@ -41,3 +41,7 @@ Present a structured session kickoff summary:
 - **Suggested Focus**: what scene or encounter to prioritize based on goals + open threads
 
 Keep it concise. This is a quick orientation, not a deep dive.
+
+At the end of the summary, add a single line to signal session mode is active:
+
+> *Session mode active — your inputs are Dobbs' actions. Prefix with `meta:` to step out.*
