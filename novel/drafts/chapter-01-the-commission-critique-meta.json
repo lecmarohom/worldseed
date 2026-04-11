@@ -1,0 +1,26 @@
+{
+  "chapter": "chapter-01-the-commission",
+  "final_iteration": 1,
+  "pass_score": 7.76,
+  "criteria_scores": {
+    "plot_structure": 8,
+    "character_development": 8,
+    "pacing_tension": 7,
+    "prose_style": 8,
+    "show_vs_tell": 8,
+    "worldbuilding": 7,
+    "thematic_coherence": 8
+  },
+  "score_history": [7.76],
+  "weakest_criterion": "pacing_tension",
+  "strongest_criterion": "plot_structure",
+  "total_iterations": 1,
+  "sub_analysis_flags": {
+    "pacing_ratio": 0.57,
+    "generic_sensory_percent": 12,
+    "overused_phrases": ["turned"],
+    "dialogue_filler_count": 0,
+    "em_dash_count": 7
+  },
+  "improvement_summary": "First iteration pass at 7.76. The chapter's core strengths are its dialogue (7 of 9 lines Sharp, zero filler), the smell motif (opening and closing on the same escalating scent), and the three-pale-faces sequence (showing-not-telling at its most disciplined). Weakest areas are pacing (three consecutive Setup beats at the opening, pacing ratio 0.57 below the 0.60 target, soft Breath ending) and world-building (the Sunken Reach's unique qualities — shifting islands, wrong deep water — are implied through reactions but never directly observed by the cartographer protagonist). Seven em dashes flagged for house-style conversion. Sound palette is thin at 2 of 25 sensory details. The chapter passes on the strength of its character voice, dialogue compression, and structural clarity."
+}
