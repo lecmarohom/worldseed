@@ -72,12 +72,24 @@ Based on how the session went:
 - Are there Bases that should be created or updated?
 - Any frontmatter properties that would help future queries?
 
-### 8. Report
+### 8. Bard Catch-Up
+
+After the vault is verified and all session notes are finalized, run the bard pipeline to write novel chapters for every session not yet covered.
+
+Invoke `/bard-write` with no arguments — this triggers catch-up mode:
+- Compares `campaign/sessions/` against existing chapters in `novel/chapters/`
+- Runs the full novelist → humanizer → editor → proofreader pipeline for each uncovered session, in chronological order
+- Updates `novel/Index.md` with all new chapters
+
+Report how many chapters were written and flag any that were HELD by the proofreader.
+
+### 9. Report
 
 Present a concise summary:
 - **Done**: what was captured this session
 - **Fixed**: issues found and resolved
-- **Flagged**: things that need user input
+- **Flagged**: things that need user input (including any bard HELD chapters)
+- **Novel**: chapters written this session, final locations
 - **Suggested**: improvements for next time
 
 ## Important

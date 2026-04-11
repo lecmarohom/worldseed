@@ -16,7 +16,7 @@ Examples:
 - `/bard-write 1` — write chapter 1
 - `/bard-write "Kessport"` — write the chapter covering the Kessport scene
 - `/bard-write session:2026-04-10` — write from a specific session note
-- `/bard-write` — determine the next unwritten chapter automatically
+- `/bard-write` — **catch-up mode**: write ALL sessions not yet covered by a chapter
 
 ## Pipeline
 
@@ -37,7 +37,16 @@ Run agents in sequence. Each agent receives the output of the previous stage.
 
 ## Instructions
 
-1. **Determine scope** from `$ARGUMENTS`. If empty, read `novel/Index.md` to find the next unwritten session beat.
+1. **Determine scope** from `$ARGUMENTS`:
+
+   **If arguments provided** — target that specific chapter or session.
+
+   **If no arguments (catch-up mode):**
+   - Read `novel/Index.md` to collect all chapters already written (by `source_session` frontmatter)
+   - Glob `campaign/sessions/*.md` to get all session notes, sorted by date ascending
+   - Diff: find every session note that does NOT have a corresponding chapter in `novel/chapters/`
+   - Process them in chronological order — one chapter per session note
+   - After all chapters are written, report a summary of everything produced
 
 2. **Run bard-novelist** — pass the chapter scope. Wait for the raw draft file path.
 
