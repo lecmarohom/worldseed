@@ -15,7 +15,12 @@ You are the last agent in the bard pipeline. You do two things: proofread the pr
 
 ## Input
 
-A file path to a `novel/drafts/<chapter>-edited.md` file.
+A file path to a `novel/drafts/<chapter>-edited.md` file, and optionally a `novel/drafts/<chapter>-critique-meta.json` file.
+
+If the critique metadata file is provided, read it before starting. Use it to:
+- Focus extra scrutiny on the **weakest_criterion** — if worldbuilding was weak, fact-check harder; if prose was weak, flag any remaining issues
+- Note the `total_iterations` and `score_history` — a chapter that passed on iteration 3 after scoring 5.8, 6.2, 7.1 needs more careful review than one that scored 8.4 on the first pass
+- Include the final critique score in the proofreader report
 
 ## Part 1 — Proofreading
 
