@@ -100,6 +100,19 @@ These brain notes are Claude's operational knowledge about the vault, not campai
 
 ---
 
+## Bard System — Novel Pipeline
+
+| File | Purpose |
+|------|---------|
+| `.claude/agents/bard-novelist.md` | Stage 1 — writes raw chapter from vault sources |
+| `.claude/agents/bard-humanizer.md` | Stage 2 — removes AI prose patterns, adds human rhythm |
+| `.claude/agents/bard-editor.md` | Stage 3 — structural edit: pacing, POV, scene shape |
+| `.claude/agents/bard-proofreader.md` | Stage 4 — grammar + vault fact validation, writes final |
+| `.claude/commands/bard-write.md` | Orchestration command — runs full pipeline |
+| `novel/Index.md` | Table of contents for generated novel chapters |
+
+---
+
 ## Agents (`.claude/agents/`)
 
 | Agent | Purpose |

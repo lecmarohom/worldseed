@@ -333,6 +333,19 @@ Specialized agents in `.claude/agents/` for heavy operations. They run in isolat
 | `lore-consistency-checker` | Verifies every lore claim in a narrative draft against vault sources | `/rpg-character-growth`, `/rpg-npc-assess` |
 | `vault-migrator` | Classifies, transforms, and migrates content from a source vault | `/rpg-vault-upgrade` |
 
+### Bard System
+
+Four-agent pipeline for writing a novel from campaign content. Invoked via `/bard-write`.
+
+| Agent | Stage | Purpose |
+|-------|-------|---------|
+| `bard-novelist` | 1 — Raw draft | Reads vault sources, writes a chapter draft in prose |
+| `bard-humanizer` | 2 — Humanized | Rewrites AI prose patterns out, adds rhythm and texture |
+| `bard-editor` | 3 — Edited | Structural edit — pacing, scene shape, POV, dialogue |
+| `bard-proofreader` | 4 — Final | Grammar pass + fact validation against vault; writes to `novel/chapters/` |
+
+Novel output lives in `novel/`. Drafts at each pipeline stage live in `novel/drafts/`. Final chapters in `novel/chapters/`. Index at `novel/Index.md`.
+
 ## Hooks
 
 Five lifecycle hooks in `.claude/settings.json`:
