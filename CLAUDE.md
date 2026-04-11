@@ -108,7 +108,7 @@ If doing it manually:
 
 ### Ending a Substantial Session
 
-**When the user says "wrap up", "let's wrap", "wrapping up", or similar — invoke `/rpg-session-end` automatically.** This runs a full review of the session.
+Run `/rpg-session-end` to do a full review of the session. It must be invoked explicitly — do not trigger it automatically from phrases like "wrap up" or similar.
 
 If `/rpg-session-end` is not invoked, at minimum do these before wrapping up:
 

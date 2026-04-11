@@ -8,7 +8,7 @@ Full session review before ending. Review context, ways of working, files modifi
 /rpg-session-end
 ```
 
-Triggered when the user says "wrap up", "let's wrap", "wrapping up", or similar. Claude should invoke this automatically.
+Must be invoked explicitly by the user. Do not trigger automatically from conversational phrases.
 
 ## Subagent
 
