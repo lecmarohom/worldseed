@@ -1,6 +1,6 @@
 {
   "permissions": {
-    "allow": ["Bash(.claude/scripts/roll.sh*)"]
+    "allow": ["Bash(.claude/scripts/roll.sh*)", "Bash(.claude/scripts/bard-check.py*)"]
   },
   "hooks": {
     "SessionStart": [

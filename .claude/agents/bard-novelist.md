@@ -79,6 +79,9 @@ arc: <arc-id>
 chapter: <number>
 stage: raw
 source_session: <session note filename>
+critique_score:
+critique_iterations:
+word_count:
 ---
 ```
 

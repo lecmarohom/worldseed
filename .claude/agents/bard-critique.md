@@ -95,6 +95,7 @@ Scan the full chapter text. Flag:
 - Common AI/weak prose phrases: "suddenly", "as if", "couldn't help but", "for a moment", "seemed to", "he/she found himself/herself", "in that moment", "a wave of [emotion]", "eyes widened"
 - Any verb repeated more than twice in the chapter
 - Sentence openers — count how many start with "He/She" and flag if >25% of sentences
+- **Em dash usage** — count every em dash (—) in the chapter. Any use is a flag. The house style replaces em dashes with a new paragraph in *italics*. Example: instead of `He paused — unsure what to say — and looked away`, write it as two sentences plus a stand-alone italic line: `He paused. He looked away.` / `*Unsure what to say.*` Report every instance and suggest the replacement.
 
 Report the offenders and their frequency.
 
@@ -107,12 +108,12 @@ Score each criterion 1–10. **Do not round up. Be honest.**
 | Criterion | Weight | Score (1–10) | Notes |
 |-----------|--------|--------------|-------|
 | Plot Structure | 25% | | Does the chapter have a clear shape — entry, rising pressure, turn, exit? |
-| Character Development | 20% | | Does the protagonist move internally? Is their agency present? |
+| Character Development | 25% | | Does the protagonist move internally? Is their agency present? |
 | Pacing & Tension | 15% | | Does the chapter breathe correctly? Is tension maintained without monotony? |
 | Prose Style | 15% | | Is the writing distinctive? Is the rhythm varied? Is it human? |
 | Show vs. Tell — Emotion as Sensation | 10% | | Are emotions expressed as physical, sensory experience — not named states? |
 | World-Building Consistency | 10% | | Do all locations, lore, and details match the vault? Does the world feel real? |
-| Thematic Coherence | 10% | | Does the chapter connect to the campaign's central wound and tone? |
+| Thematic Coherence | 5% | | Does the chapter connect to the campaign's central wound and tone? |
 
 **Weighted Score** = sum of (score × weight)
 
@@ -131,40 +132,39 @@ Write a **critique report** to `novel/drafts/<chapter-slug>-critique-<iteration>
 
 ## Score: <X.X> / 10 — FAIL
 
-| Criterion | Score | Weight | Weighted |
-|-----------|-------|--------|---------|
-| Plot Structure | X | 25% | X |
-...
+| Criterion | Weight | Score | Weighted |
+|-----------|--------|-------|---------|
+| Plot Structure | 25% | X | X |
+| Character Development | 25% | X | X |
+| Pacing & Tension | 15% | X | X |
+| Prose Style | 15% | X | X |
+| Show vs. Tell | 10% | X | X |
+| World-Building | 10% | X | X |
+| Thematic Coherence | 5% | X | X |
 | **Total** | | | **X.X** |
 
-## Sub-Analysis Findings
+## Sub-Analyses
 
-### Pacing
-[beat map and flags]
+**Pacing** — [2-3 sentences max. Name the exact beat or paragraph that fails. No summaries.]
 
-### Character Arc
-[arc map and flags]
+**Character Arc** — [2-3 sentences. Start→end internal state delta. Flag if protagonist didn't move.]
 
-### Dialogue
-[Sharp/Functional/On-the-nose/Filler counts, flagged lines verbatim]
+**Dialogue** — Sharp: X / Functional: X / On-the-nose: X / Filler: X. [Quote every flagged line verbatim. No explanation — the quote speaks for itself.]
 
-### Sensory Detail
-[catalog and flags]
+**Sensory** — [One line per absent or overloaded sense. Flag generic details by quoting them.]
 
-### Overused Phrases
-[offenders and frequency]
+**Overused Phrases / Words** — [List offenders and count only. No prose.]
 
-## What Must Change (Revision Targets)
+## Revision Targets
 
-Ordered by impact on score. Be specific — name the paragraph, the line, the problem.
+Ordered by score impact. One sentence per target — name the paragraph, name the problem, name the fix.
 
-1. [Highest-impact fix] — criterion: X — current score: X → target: X
+1. [Fix] — criterion: X — score: X → target: X
 2. ...
-3. ...
 
-## What Is Working (Do Not Break)
+## Do Not Touch
 
-[Brief — 2-3 things only. Do not pad this section.]
+[Max 3 items. One phrase each.]
 ```
 
 Return **FAIL** and the critique report path to the pipeline.
@@ -173,7 +173,7 @@ Return **FAIL** and the critique report path to the pipeline.
 
 ### If PASS (weighted score ≥ 7.0):
 
-Write the critique report (same format as above, with PASS verdict).
+Write the critique report (same format as above, with PASS verdict and score table updated to reflect PASS).
 
 Then write a **critique metadata file** to `novel/drafts/<chapter-slug>-critique-meta.json`:
 
