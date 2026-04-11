@@ -335,16 +335,17 @@ Specialized agents in `.claude/agents/` for heavy operations. They run in isolat
 
 ### Bard System
 
-Four-agent pipeline for writing a novel from campaign content. Invoked via `/bard-write`.
+Five-agent pipeline for writing a novel from campaign content. Invoked via `/bard-write`. Includes a critique loop that repeats until a chapter scores ≥7.0 (max 3 iterations).
 
 | Agent | Stage | Purpose |
 |-------|-------|---------|
 | `bard-novelist` | 1 — Raw draft | Reads vault sources, writes a chapter draft in prose |
 | `bard-humanizer` | 2 — Humanized | Rewrites AI prose patterns out, adds rhythm and texture |
 | `bard-editor` | 3 — Edited | Structural edit — pacing, scene shape, POV, dialogue |
-| `bard-proofreader` | 4 — Final | Grammar pass + fact validation against vault; writes to `novel/chapters/` |
+| `bard-critique` | 4 — Critique loop | Scores 7 weighted criteria; 5 sub-analyses; loops humanizer+editor until ≥7.0; writes critique metadata on pass |
+| `bard-proofreader` | 5 — Final | Grammar pass + vault fact validation; reads critique metadata; writes to `novel/chapters/` |
 
-Novel output lives in `novel/`. Drafts at each pipeline stage live in `novel/drafts/`. Final chapters in `novel/chapters/`. Index at `novel/Index.md`.
+Novel output lives in `novel/`. Drafts at each stage in `novel/drafts/`. Final chapters in `novel/chapters/`. Index at `novel/Index.md`.
 
 ## Hooks
 
