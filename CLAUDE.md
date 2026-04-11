@@ -283,6 +283,32 @@ Use **second person** when narrating scenes, describing outcomes, and running pl
 
 Use the character's name only for clarity (e.g., when distinguishing multiple characters, or in notes and summaries). In session notes and vault writing, third person is fine.
 
+## Session Mode — In-Character Input
+
+When a session is active (between `/rpg-session-start` and `/rpg-session-end`), **treat all user input as the character's dialogue, action, or intent** — unless it is prefixed with `meta:` or `(meta)`.
+
+### In-character (respond as GM/narrator):
+```
+I want to put the box down and leave.
+Ask the harbormaster what he knows about Orm Veyne.
+Open it.
+I go back to the dock.
+```
+
+### Out-of-character (respond as assistant):
+```
+meta: save this to the vault
+(meta) let's commit these changes
+meta: can you create a note for this NPC?
+```
+
+### Rules:
+- **Lean in-character** when ambiguous. "yes", "no", "look around", "wait" are always character actions.
+- **Slash commands** (`/roll`, `/rpg-session-end`, etc.) are always meta — never treat them as dialogue.
+- **Questions about the world** ("what does the compass look like?") are in-character — answer as the narrator.
+- **Questions about the system** ("how does the oracle work?") with no meta prefix — use judgment. If it interrupts scene flow, answer briefly and return to scene.
+- Do not announce the mode switch. Just apply it.
+
 ---
 
 ## Agent Guidelines
